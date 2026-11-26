@@ -47,6 +47,9 @@ export function createRunsRepo(db: Db) {
       return row ? toRun(row) : undefined;
     },
     create(input: { name: string; schemaVersion: number; scenario: unknown; result?: unknown; notes?: string }): SavedRun {
+      if (input.schemaVersion !== 1) {
+        throw Object.assign(new Error("Unsupported schema version"), { statusCode: 400, code: "INVALID_INPUT" });
+      }
       const now = new Date().toISOString();
       const run: SavedRun = {
         id: randomUUID(),
