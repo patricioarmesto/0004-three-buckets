@@ -12,7 +12,7 @@ export interface SimularInput {
 }
 
 export function simular(input: SimularInput): ResultadoAnio[] {
-  const config = input.config ?? defaultConfig();
+  const config = { ...defaultConfig(), ...(input.config ?? {}) };
   const { retornosRv, retornosBonos, inflacion, anioInicio, anioFin } = input;
 
   if (anioInicio > anioFin) {

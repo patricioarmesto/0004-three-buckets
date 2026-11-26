@@ -15,7 +15,7 @@ export interface PlanNextYearInput {
 }
 
 export function planNextYear(input: PlanNextYearInput): { resultado: ResultadoAnio; estado: SimulationState } {
-  const config = input.config ?? defaultConfig();
+  const config = { ...defaultConfig(), ...(input.config ?? {}) };
   const capital = input.b1 + input.b2 + input.b3;
   const retiroAnual = input.retiroMensual * 12;
   return pasarUnAnio({
