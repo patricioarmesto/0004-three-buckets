@@ -21,12 +21,12 @@ export async function buildServer(opts: ServerOptions) {
   registerRunsRoutes(app, db);
 
   app.setErrorHandler((err, _req, reply) => {
-    const anyErr = err as any;
+    const anyErr = err as { statusCode?: number; code?: string; details?: unknown; message?: string };
     const status = anyErr.statusCode ?? 500;
     reply.status(status).send({
       error: {
         code: anyErr.code ?? "INTERNAL_ERROR",
-        message: status === 500 ? "Internal server error" : err.message,
+        message: status === 500 ? "Internal server error" : (anyErr.message ?? "Error"),
         details: anyErr.details
       }
     });
@@ -36,3 +36,16 @@ export async function buildServer(opts: ServerOptions) {
 }
 
 export const apiReady = true;
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const port = Number(process.env.PORT ?? 3001);
+  const databasePath = process.env.DATABASE_PATH ?? "/data/tree-buckets.db";
+  buildServer({ databasePath }).then((app) => {
+    app.listen({ port, host: "0.0.0.0" }).then(() => {
+      console.log(`API listening on ${port}`);
+    });
+  }).catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
