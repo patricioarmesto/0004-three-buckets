@@ -1,0 +1,424 @@
+[
+  {
+    "anio": 2000,
+    "retiroFinal": 4800000,
+    "tasaRetiro": 0.04974814999067222,
+    "gkAccion": "—",
+    "b1": 6000000,
+    "b2": 22056000,
+    "b3": 63630000,
+    "total": 91686000,
+    "acciones": [
+      "Retirar B1: 4,800,000",
+      "Recargar B1←B2: 4,680,000",
+      "No vender B3 (mercado en baja)"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2001,
+    "retiroFinal": 4800000,
+    "tasaRetiro": 0.05575359892094485,
+    "gkAccion": "—",
+    "b1": 6203400,
+    "b2": 19025304,
+    "b3": 56064393,
+    "total": 81293097,
+    "acciones": [
+      "Retirar B1: 4,800,000",
+      "Recargar B1←B2: 4,883,400",
+      "No vender B3 (mercado en baja)"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2002,
+    "retiroFinal": 4320000,
+    "tasaRetiro": 0.06763657991969987,
+    "gkAccion": "Recorte",
+    "b1": 6299553,
+    "b2": 16673800,
+    "b3": 43674162,
+    "total": 66647515,
+    "acciones": [
+      "Retirar B1: 4,320,000",
+      "Recargar B1←B2: 4,292,085",
+      "No vender B3 (mercado en baja)"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2003,
+    "retiroFinal": 4320000,
+    "tasaRetiro": 0.05401155712293538,
+    "gkAccion": "—",
+    "b1": 6449482,
+    "b2": 16249383,
+    "b3": 52964017,
+    "total": 75662882,
+    "acciones": [
+      "Retirar B1: 4,320,000",
+      "Recargar B1←B2: 4,343,938",
+      "Recargar B2←B3: 12,784,440",
+      "Rebalanceo: comprar B3←B2 9,548,545"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2004,
+    "retiroFinal": 4401216,
+    "tasaRetiro": 0.05350822121189869,
+    "gkAccion": "—",
+    "b1": 6570732,
+    "b2": 16784827,
+    "b3": 54496305,
+    "total": 77851864,
+    "acciones": [
+      "Retirar B1: 4,401,216",
+      "Recargar B1←B2: 4,393,476",
+      "Recargar B2←B3: 13,728,299",
+      "Rebalanceo: comprar B3←B2 9,498,102"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2005,
+    "retiroFinal": 4544696,
+    "tasaRetiro": 0.05606452472779932,
+    "gkAccion": "—",
+    "b1": 6784938,
+    "b2": 16283852,
+    "b3": 53448398,
+    "total": 76517188,
+    "acciones": [
+      "Retirar B1: 4,544,696",
+      "Recargar B1←B2: 4,627,487",
+      "Recargar B2←B3: 14,579,577",
+      "Rebalanceo: comprar B3←B2 10,855,901"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2006,
+    "retiroFinal": 4700125,
+    "tasaRetiro": 0.05478473987178031,
+    "gkAccion": "—",
+    "b1": 7016983,
+    "b2": 17310758,
+    "b3": 56764729,
+    "total": 81092470,
+    "acciones": [
+      "Retirar B1: 4,700,125",
+      "Recargar B1←B2: 4,796,471",
+      "Recargar B2←B3: 15,880,345",
+      "Rebalanceo: comprar B3←B2 10,757,174"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2007,
+    "retiroFinal": 4819508,
+    "tasaRetiro": 0.056339760914534895,
+    "gkAccion": "—",
+    "b1": 7195214,
+    "b2": 17268515,
+    "b3": 56260399,
+    "total": 80724128,
+    "acciones": [
+      "Retirar B1: 4,819,508",
+      "Recargar B1←B2: 4,857,399",
+      "Recargar B2←B3: 15,133,057",
+      "Rebalanceo: comprar B3←B2 11,512,343"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2008,
+    "retiroFinal": 4514530,
+    "tasaRetiro": 0.08229980396769156,
+    "gkAccion": "Recorte",
+    "b1": 7488779,
+    "b2": 17973070,
+    "b3": 30973268,
+    "total": 56435117,
+    "acciones": [
+      "Retirar B1: 4,514,530",
+      "Recargar B1←B2: 4,664,191",
+      "No vender B3 (mercado en baja)",
+      "⚠️ Venta forzada B3→B2: 4,470,783"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2009,
+    "retiroFinal": 4063077,
+    "tasaRetiro": 0.06856733020274304,
+    "gkAccion": "Recorte",
+    "b1": 7495519,
+    "b2": 17989246,
+    "b3": 36292989,
+    "total": 61777754,
+    "acciones": [
+      "Retirar B1: 4,063,077",
+      "Recargar B1←B2: 3,920,041",
+      "Recargar B2←B3: 14,868,636",
+      "Rebalanceo: comprar B3←B2 11,992,830"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2010,
+    "retiroFinal": 4173593,
+    "tasaRetiro": 0.06087265626352549,
+    "gkAccion": "—",
+    "b1": 7699397,
+    "b2": 18478553,
+    "b3": 38211146,
+    "total": 64389096,
+    "acciones": [
+      "Retirar B1: 4,173,593",
+      "Recargar B1←B2: 4,227,561",
+      "Recargar B2←B3: 15,866,603",
+      "Rebalanceo: comprar B3←B2 12,319,036"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2011,
+    "retiroFinal": 4236197,
+    "tasaRetiro": 0.06342498516184882,
+    "gkAccion": "—",
+    "b1": 7814888,
+    "b2": 18755732,
+    "b3": 35983849,
+    "total": 62554469,
+    "acciones": [
+      "Retirar B1: 4,236,197",
+      "Recargar B1←B2: 4,197,700",
+      "Recargar B2←B3: 15,537,373",
+      "Rebalanceo: comprar B3←B2 12,503,821"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2012,
+    "retiroFinal": 4361588,
+    "tasaRetiro": 0.0629778327699447,
+    "gkAccion": "—",
+    "b1": 8046209,
+    "b2": 19310901,
+    "b3": 37537226,
+    "total": 64894336,
+    "acciones": [
+      "Retirar B1: 4,361,588",
+      "Recargar B1←B2: 4,436,611",
+      "Recargar B2←B3: 17,077,973",
+      "Rebalanceo: comprar B3←B2 12,873,934"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2013,
+    "retiroFinal": 4437480,
+    "tasaRetiro": 0.05775911833481176,
+    "gkAccion": "—",
+    "b1": 8186213,
+    "b2": 19646911,
+    "b3": 44556746,
+    "total": 72389870,
+    "acciones": [
+      "Retirar B1: 4,437,480",
+      "Recargar B1←B2: 4,416,560",
+      "Recargar B2←B3: 18,236,729",
+      "Rebalanceo: comprar B3←B2 13,097,941"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2014,
+    "retiroFinal": 4504042,
+    "tasaRetiro": 0.05641884377822951,
+    "gkAccion": "—",
+    "b1": 8309006,
+    "b2": 19941615,
+    "b3": 47077565,
+    "total": 75328186,
+    "acciones": [
+      "Retirar B1: 4,504,042",
+      "Recargar B1←B2: 4,463,111",
+      "Recargar B2←B3: 16,873,409",
+      "Rebalanceo: comprar B3←B2 13,294,409"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2015,
+    "retiroFinal": 4538273,
+    "tasaRetiro": 0.059523218062323906,
+    "gkAccion": "—",
+    "b1": 8372155,
+    "b2": 20093171,
+    "b3": 43240145,
+    "total": 71705471,
+    "acciones": [
+      "Retirar B1: 4,538,273",
+      "Recargar B1←B2: 4,435,242",
+      "Recargar B2←B3: 17,882,537",
+      "Rebalanceo: comprar B3←B2 13,395,447"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2016,
+    "retiroFinal": 4571402,
+    "tasaRetiro": 0.05893499075255815,
+    "gkAccion": "—",
+    "b1": 8433271,
+    "b2": 20239851,
+    "b3": 44322333,
+    "total": 72995455,
+    "acciones": [
+      "Retirar B1: 4,571,402",
+      "Recargar B1←B2: 4,465,075",
+      "Recargar B2←B3: 17,582,567",
+      "Rebalanceo: comprar B3←B2 13,493,234"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2017,
+    "retiroFinal": 4666030,
+    "tasaRetiro": 0.0558484408019909,
+    "gkAccion": "—",
+    "b1": 8607840,
+    "b2": 20658816,
+    "b3": 49615394,
+    "total": 78882050,
+    "acciones": [
+      "Retirar B1: 4,666,030",
+      "Recargar B1←B2: 4,671,934",
+      "Recargar B2←B3: 18,155,048",
+      "Rebalanceo: comprar B3←B2 13,772,544"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2018,
+    "retiroFinal": 4764483,
+    "tasaRetiro": 0.06197213505907626,
+    "gkAccion": "—",
+    "b1": 8789465,
+    "b2": 21094717,
+    "b3": 42232388,
+    "total": 72116570,
+    "acciones": [
+      "Retirar B1: 4,764,483",
+      "Recargar B1←B2: 4,773,951",
+      "No vender B3 (mercado en baja)",
+      "⚠️ Venta forzada B3→B2: 5,209,852"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2019,
+    "retiroFinal": 4764483,
+    "tasaRetiro": 0.05449696315461415,
+    "gkAccion": "—",
+    "b1": 8957344,
+    "b2": 21497626,
+    "b3": 52207125,
+    "total": 82662095,
+    "acciones": [
+      "Retirar B1: 4,764,483",
+      "Recargar B1←B2: 4,756,573",
+      "Recargar B2←B3: 17,655,993",
+      "Rebalanceo: comprar B3←B2 14,331,751"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2020,
+    "retiroFinal": 4873590,
+    "tasaRetiro": 0.051833947667983396,
+    "gkAccion": "—",
+    "b1": 9162467,
+    "b2": 21989922,
+    "b3": 57997151,
+    "total": 89149540,
+    "acciones": [
+      "Retirar B1: 4,873,590",
+      "Recargar B1←B2: 4,899,566",
+      "Recargar B2←B3: 18,439,488",
+      "Rebalanceo: comprar B3←B2 14,659,948"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2021,
+    "retiroFinal": 4939871,
+    "tasaRetiro": 0.046750074700336736,
+    "gkAccion": "—",
+    "b1": 9287077,
+    "b2": 22288985,
+    "b3": 69149588,
+    "total": 100725650,
+    "acciones": [
+      "Retirar B1: 4,939,871",
+      "Recargar B1←B2: 4,881,232",
+      "Recargar B2←B3: 20,369,467",
+      "Rebalanceo: comprar B3←B2 14,859,323"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2022,
+    "retiroFinal": 5287638,
+    "tasaRetiro": 0.0618853895176599,
+    "gkAccion": "—",
+    "b1": 9940887,
+    "b2": 23858129,
+    "b3": 46355775,
+    "total": 80154791,
+    "acciones": [
+      "Retirar B1: 5,287,638",
+      "Recargar B1←B2: 5,755,706",
+      "No vender B3 (mercado en baja)",
+      "⚠️ Venta forzada B3→B2: 10,222,418"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2023,
+    "retiroFinal": 5287638,
+    "tasaRetiro": 0.056370356765632984,
+    "gkAccion": "—",
+    "b1": 10582074,
+    "b2": 25396978,
+    "b3": 52535058,
+    "total": 88514110,
+    "acciones": [
+      "Retirar B1: 5,287,638",
+      "Recargar B1←B2: 5,730,007",
+      "Recargar B2←B3: 22,887,978",
+      "Rebalanceo: comprar B3←B2 16,931,319"
+    ],
+    "alertas": []
+  },
+  {
+    "anio": 2024,
+    "retiroFinal": 5464774,
+    "tasaRetiro": 0.053507030047265945,
+    "gkAccion": "—",
+    "b1": 10936574,
+    "b2": 26247777,
+    "b3": 59482763,
+    "total": 96667114,
+    "acciones": [
+      "Retirar B1: 5,464,774",
+      "Recargar B1←B2: 5,607,633",
+      "Recargar B2←B3: 23,626,789",
+      "Rebalanceo: comprar B3←B2 17,498,518"
+    ],
+    "alertas": []
+  }
+]
