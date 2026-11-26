@@ -6,6 +6,6 @@ export interface ApiEnv {
 export function readEnv(overrides: Partial<ApiEnv> = {}): ApiEnv {
   return {
     port: overrides.port ?? Number(process.env.PORT ?? 3001),
-    databasePath: overrides.databasePath ?? process.env.DATABASE_PATH ?? "/data/tree-buckets.db"
+    databasePath: overrides.databasePath ?? process.env.DATABASE_PATH ?? "/data/three-buckets.db"
   };
 }

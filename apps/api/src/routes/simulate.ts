@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
-import { BONOS, INFLACION, QQQ, SPY, SimulationError, simular } from "@tree-buckets/engine";
-import { simulateRequestSchema } from "@tree-buckets/shared";
+import { BONOS, INFLACION, QQQ, SPY, SimulationError, simular } from "@three-buckets/engine";
+import { simulateRequestSchema } from "@three-buckets/shared";
 
 export function registerSimulateRoutes(app: FastifyInstance) {
   app.post("/api/simulate", async (req, reply) => {

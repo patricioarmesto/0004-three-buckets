@@ -4,10 +4,10 @@ services:
       context: .
       dockerfile: docker/api/Dockerfile
     environment:
-      DATABASE_PATH: /data/tree-buckets.db
+      DATABASE_PATH: /data/three-buckets.db
       PORT: 3001
     volumes:
-      - treebuckets_data:/data
+      - threebuckets_data:/data
   web:
     build:
       context: .
@@ -17,4 +17,4 @@ services:
     depends_on:
       - api
 volumes:
-  treebuckets_data:
+  threebuckets_data:

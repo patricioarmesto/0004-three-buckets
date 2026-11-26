@@ -1,4 +1,4 @@
-# 0004 Tree Buckets
+# 0004 Three Buckets
 
 Shareable TypeScript/React webapp that ports the `patricioarmesto/tree-buckets` 3-bucket + Guyton-Klinger retirement simulator.
 
@@ -37,7 +37,7 @@ docker compose up --build
 
 - App: http://localhost:8080
 - Health: http://localhost:8080/api/health
-- SQLite volume: `treebuckets_data` mounted at `/data` in API container
+- SQLite volume: `threebuckets_data` mounted at `/data` in API container
 - Reset saved runs: `docker compose down -v`
 
 ## API

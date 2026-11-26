@@ -39,7 +39,7 @@ export const apiReady = true;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const port = Number(process.env.PORT ?? 3001);
-  const databasePath = process.env.DATABASE_PATH ?? "/data/tree-buckets.db";
+  const databasePath = process.env.DATABASE_PATH ?? "/data/three-buckets.db";
   buildServer({ databasePath }).then((app) => {
     app.listen({ port, host: "0.0.0.0" }).then(() => {
       console.log(`API listening on ${port}`);

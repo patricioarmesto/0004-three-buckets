@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { BONOS, INFLACION, QQQ, SPY } from "@tree-buckets/engine";
+import { BONOS, INFLACION, QQQ, SPY } from "@three-buckets/engine";
 
 export function registerMarketDataRoutes(app: FastifyInstance) {
   app.get("/api/market-data/presets", async () => ({

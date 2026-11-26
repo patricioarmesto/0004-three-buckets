@@ -15,7 +15,7 @@ function Shell() {
   const [tab, setTab] = useState<"simulate" | "plan" | "data" | "runs">("simulate");
   return (
     <main style={{ fontFamily: "sans-serif", padding: 24, maxWidth: 1100, margin: "0 auto" }}>
-      <h1>0004 Tree Buckets</h1>
+      <h1>0004 Three Buckets</h1>
       <nav style={{ display: "flex", gap: 8, marginBottom: 16 }}>
         {(["simulate", "plan", "data", "runs"] as const).map((t) => (
           <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t}>{t}</button>

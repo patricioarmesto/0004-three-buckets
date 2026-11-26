@@ -17,10 +17,10 @@ importers:
 
   apps/api:
     dependencies:
-      '@tree-buckets/engine':
+      '@three-buckets/engine':
         specifier: workspace:*
         version: link:../../packages/engine
-      '@tree-buckets/shared':
+      '@three-buckets/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       better-sqlite3:
@@ -57,7 +57,7 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.67.2
         version: 5.108.4(@types/react@18.3.32)(react@18.3.1)
-      '@tree-buckets/shared':
+      '@three-buckets/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       react:

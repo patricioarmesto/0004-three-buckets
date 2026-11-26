@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
-import { SimulationError, planNextYear } from "@tree-buckets/engine";
-import { planNextYearRequestSchema } from "@tree-buckets/shared";
+import { SimulationError, planNextYear } from "@three-buckets/engine";
+import { planNextYearRequestSchema } from "@three-buckets/shared";
 
 export function registerPlanRoutes(app: FastifyInstance) {
   app.post("/api/plan-next-year", async (req, reply) => {

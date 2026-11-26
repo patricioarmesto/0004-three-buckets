@@ -1,9 +1,9 @@
 {
-  "name": "0004-tree-buckets",
+  "name": "0004-three-buckets",
   "private": true,
   "packageManager": "pnpm@10.0.0",
   "scripts": {
-    "dev": "pnpm -r --parallel --filter @tree-buckets/api --filter @tree-buckets/web dev",
+    "dev": "pnpm -r --parallel --filter @three-buckets/api --filter @three-buckets/web dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",

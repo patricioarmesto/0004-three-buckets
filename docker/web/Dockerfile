@@ -5,7 +5,7 @@ COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json vitest.w
 COPY packages ./packages
 COPY apps/web ./apps/web
 RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @tree-buckets/web... build
+RUN pnpm --filter @three-buckets/web... build
 
 FROM nginx:alpine
 COPY docker/web/nginx.conf /etc/nginx/conf.d/default.conf

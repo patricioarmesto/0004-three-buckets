@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { createRunRequestSchema, updateRunRequestSchema } from "@tree-buckets/shared";
+import { createRunRequestSchema, updateRunRequestSchema } from "@three-buckets/shared";
 import { createRunsRepo } from "../db/runs-repo";
 import type { Db } from "../db/sqlite";
 

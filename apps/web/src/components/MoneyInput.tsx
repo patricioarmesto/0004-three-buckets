@@ -1,4 +1,4 @@
-import { centsToDollarString, dollarInputToCents } from "@tree-buckets/shared";
+import { centsToDollarString, dollarInputToCents } from "@three-buckets/shared";
 
 export function MoneyInput({
   label,

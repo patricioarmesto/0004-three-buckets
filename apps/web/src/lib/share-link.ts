@@ -1,4 +1,4 @@
-import { decodeSharePayload, encodeSharePayload, type SharePayload } from "@tree-buckets/shared";
+import { decodeSharePayload, encodeSharePayload, type SharePayload } from "@three-buckets/shared";
 
 export function writeScenarioHash(payload: SharePayload): string {
   return `#scenario=${encodeSharePayload(payload)}`;

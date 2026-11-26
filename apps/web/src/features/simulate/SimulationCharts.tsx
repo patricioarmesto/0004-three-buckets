@@ -1,5 +1,5 @@
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from "recharts";
-import { centsToDollarString } from "@tree-buckets/shared";
+import { centsToDollarString } from "@three-buckets/shared";
 
 export function SimulationCharts({ rows }: { rows: any[] }) {
   const data = rows.map((r) => ({
