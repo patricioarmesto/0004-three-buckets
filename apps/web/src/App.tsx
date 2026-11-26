@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { SimulatePage } from "./features/simulate/SimulatePage";
 import { PlanNextYearPage } from "./features/plan/PlanNextYearPage";
+import { DataPage } from "./features/data/DataPage";
 
 const queryClient = new QueryClient();
 
@@ -21,7 +22,7 @@ function Shell() {
       </nav>
       {tab === "simulate" && <SimulatePage />}
       {tab === "plan" && <PlanNextYearPage />}
-      {tab === "data" && <Placeholder name="Data" />}
+      {tab === "data" && <DataPage />}
       {tab === "runs" && <Placeholder name="Saved Runs" />}
     </main>
   );
