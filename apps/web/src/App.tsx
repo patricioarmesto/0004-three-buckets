@@ -3,6 +3,7 @@ import { useState } from "react";
 import { SimulatePage } from "./features/simulate/SimulatePage";
 import { PlanNextYearPage } from "./features/plan/PlanNextYearPage";
 import { DataPage } from "./features/data/DataPage";
+import { SavedRunsPage } from "./features/runs/SavedRunsPage";
 
 const queryClient = new QueryClient();
 
@@ -23,7 +24,7 @@ function Shell() {
       {tab === "simulate" && <SimulatePage />}
       {tab === "plan" && <PlanNextYearPage />}
       {tab === "data" && <DataPage />}
-      {tab === "runs" && <Placeholder name="Saved Runs" />}
+      {tab === "runs" && <SavedRunsPage />}
     </main>
   );
 }
