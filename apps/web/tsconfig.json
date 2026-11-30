@@ -4,6 +4,8 @@
     "jsx": "react-jsx",
     "outDir": "dist",
     "rootDir": ".",
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] },
     "types": ["vitest/globals", "@testing-library/jest-dom"]
   },
   "include": ["src", "tests", "vite.config.ts", "vitest.config.ts"]
