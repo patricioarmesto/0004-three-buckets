@@ -5,8 +5,9 @@ import { formatCentsUSD } from "../../lib/format";
 import { SimulationCharts } from "./SimulationCharts";
 import { SimulationTable } from "./SimulationTable";
 
-export function SimulatePage() {
-  const sim = useSimulate();
+export function SimulatePage({ externalSim }: { externalSim?: ReturnType<typeof useSimulate> } = {}) {
+  const localSim = useSimulate();
+  const sim = externalSim ?? localSim;
   const [anioInicio, setAnioInicio] = useState(2000);
   const [anioFin, setAnioFin] = useState(2024);
   const [preset, setPreset] = useState<"SPY" | "QQQ">("SPY");
