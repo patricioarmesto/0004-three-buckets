@@ -1,29 +1,27 @@
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from "recharts";
-import { centsToDollarString } from "@three-buckets/shared";
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { formatCentsUSD } from "@/lib/format";
 
 export function SimulationCharts({ rows }: { rows: any[] }) {
-  const data = rows.map((r) => ({
-    anio: r.anio,
-    B1: Number(centsToDollarString(r.b1)),
-    B2: Number(centsToDollarString(r.b2)),
-    B3: Number(centsToDollarString(r.b3)),
-    Total: Number(centsToDollarString(r.total)),
-    Retiro: Number(centsToDollarString(r.retiroFinal))
-  }));
+  const data = rows.map((r) => ({ year: r.anio, B1: r.b1 / 100, B2: r.b2 / 100, B3: r.b3 / 100, Total: r.total / 100 }));
   return (
-    <div style={{ width: "100%", height: 320 }}>
-      <ResponsiveContainer>
-        <LineChart data={data}>
-          <XAxis dataKey="anio" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          <Line type="monotone" dataKey="B1" stroke="#8884d8" dot={false} />
-          <Line type="monotone" dataKey="B2" stroke="#82ca9d" dot={false} />
-          <Line type="monotone" dataKey="B3" stroke="#ff7300" dot={false} />
-          <Line type="monotone" dataKey="Total" stroke="#111" dot={false} />
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
+    <Card>
+      <CardHeader><h3 className="font-medium">Evolución de buckets</h3></CardHeader>
+      <CardContent className="h-[320px]">
+        <ResponsiveContainer>
+          <LineChart data={data}>
+            <CartesianGrid stroke="#D9DEE5" strokeDasharray="3 3" />
+            <XAxis dataKey="year" tick={{ fontSize: 12 }} />
+            <YAxis tickFormatter={(v) => `$${Math.round(v / 1000)}k`} tick={{ fontSize: 12 }} />
+            <Tooltip formatter={(v: number) => formatCentsUSD(Math.round(v * 100))} />
+            <Legend />
+            <Line type="monotone" dataKey="B1" stroke="#7A8A99" dot={false} />
+            <Line type="monotone" dataKey="B2" stroke="#A56A1B" dot={false} />
+            <Line type="monotone" dataKey="B3" stroke="#2F7A5B" dot={false} />
+            <Line type="monotone" dataKey="Total" stroke="#2B5C8A" dot={false} strokeWidth={2} />
+          </LineChart>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
   );
 }

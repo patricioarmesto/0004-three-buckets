@@ -1,4 +1,6 @@
 import { centsToDollarString, dollarInputToCents } from "@three-buckets/shared";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export function MoneyInput({
   label,
@@ -10,9 +12,9 @@ export function MoneyInput({
   onChange: (cents: number) => void;
 }) {
   return (
-    <label style={{ display: "block", marginBottom: 8 }}>
-      <div>{label}</div>
-      <input
+    <div className="grid gap-1 mb-2">
+      <Label>{label}</Label>
+      <Input
         aria-label={label}
         defaultValue={centsToDollarString(cents)}
         onBlur={(e) => {
@@ -23,6 +25,6 @@ export function MoneyInput({
           }
         }}
       />
-    </label>
+    </div>
   );
 }
