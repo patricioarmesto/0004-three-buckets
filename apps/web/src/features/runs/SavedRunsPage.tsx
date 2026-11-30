@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { ScenarioDraft } from "@/state/scenario-request";
-import { createInitialDraft } from "@/state/scenario-request";
+import { createInitialDraft, mergeConfig } from "@/state/scenario-request";
 
 function draftFromRun(run: any): ScenarioDraft {
   const base = createInitialDraft();
@@ -14,7 +14,7 @@ function draftFromRun(run: any): ScenarioDraft {
     preset: run.scenario?.preset ?? base.preset,
     anioInicio: run.scenario?.anioInicio ?? base.anioInicio,
     anioFin: run.scenario?.anioFin ?? base.anioFin,
-    configDefaults: { ...base.configDefaults, ...(run.scenario?.config ?? {}) },
+    configDefaults: mergeConfig(base.configDefaults, run.scenario?.config),
     runOverrides: {},
     customEquity: run.scenario?.customEquity,
     customBonos: run.scenario?.customBonos,

@@ -1,5 +1,5 @@
 import { defaultConfig, type Config } from "@three-buckets/engine";
-import type { SimulateRequest } from "@three-buckets/shared";
+import type { MarketSeries, SimulateRequest } from "@three-buckets/shared";
 
 export interface ScenarioDraft {
   configDefaults: Config;
@@ -7,9 +7,9 @@ export interface ScenarioDraft {
   preset: "SPY" | "QQQ";
   anioInicio: number;
   anioFin: number;
-  customEquity?: Array<{ year: number; value: number }>;
-  customBonos?: Array<{ year: number; value: number }>;
-  customInflacion?: Array<{ year: number; value: number }>;
+  customEquity?: MarketSeries;
+  customBonos?: MarketSeries;
+  customInflacion?: MarketSeries;
   simulationResult?: unknown;
 }
 
@@ -23,8 +23,19 @@ export function createInitialDraft(): ScenarioDraft {
   };
 }
 
+type ConfigPatch = Partial<Record<keyof Config, Config[keyof Config] | undefined>>;
+
+export function mergeConfig(base: Config, patch?: ConfigPatch): Config {
+  if (!patch) return base;
+  const out = { ...base };
+  for (const [k, v] of Object.entries(patch) as Array<[keyof Config, Config[keyof Config] | undefined]>) {
+    if (v !== undefined) (out as any)[k] = v;
+  }
+  return out;
+}
+
 export function getEffectiveConfig(draft: ScenarioDraft): Config {
-  return { ...draft.configDefaults, ...draft.runOverrides };
+  return mergeConfig(draft.configDefaults, draft.runOverrides);
 }
 
 export function buildSimulateRequest(draft: ScenarioDraft): SimulateRequest {

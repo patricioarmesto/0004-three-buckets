@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { parseSeriesCsv, seriesToCsv } from "@/lib/csv";
+import { parseSeriesCsv, seriesToCsv, type YearValue } from "@/lib/csv";
 import { useScenarioDraft } from "@/state/scenario-draft";
 
 function MoneyField({
@@ -36,6 +36,8 @@ export function ConfigPage({ onGoToParams }: { onGoToParams?: () => void }) {
   const presets = usePresets();
   const [csv, setCsv] = useState("year,value\n2000,-0.091\n2001,-0.1189");
   const [csvError, setCsvError] = useState<string | null>(null);
+
+  const toMarketSeries = (rows: YearValue[]) => Object.fromEntries(rows.map((r) => [String(r.year), r.value]));
 
   const cfg = draft.configDefaults;
   return (
@@ -76,7 +78,7 @@ export function ConfigPage({ onGoToParams }: { onGoToParams?: () => void }) {
           </div>
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={() => { try { parseSeriesCsv(csv); setCsvError(null); } catch (e: any) { setCsvError(e.message); } }}>Validar CSV</Button>
-            <Button type="button" variant="outline" onClick={() => { try { const rows = parseSeriesCsv(csv); setCsv(seriesToCsv(rows)); setDraft((d) => ({ ...d, customEquity: rows })); setCsvError(null); } catch (e: any) { setCsvError(e.message); } }}>Normalizar y usar como equity custom</Button>
+            <Button type="button" variant="outline" onClick={() => { try { const rows = parseSeriesCsv(csv); setCsv(seriesToCsv(rows)); setDraft((d) => ({ ...d, customEquity: toMarketSeries(rows) })); setCsvError(null); } catch (e: any) { setCsvError(e.message); } }}>Normalizar y usar como equity custom</Button>
           </div>
           {csvError ? <Alert variant="destructive">{csvError}</Alert> : <p className="text-sm text-muted-foreground">CSV listo para validar.</p>}
         </CardContent>

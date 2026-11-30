@@ -10,6 +10,6 @@ describe("ParametersPage", () => {
     expect(screen.getByLabelText(/año inicio/i)).toHaveValue(2000);
     fireEvent.click(screen.getByRole("button", { name: /ejecutar simulación/i }));
     expect(onRun).toHaveBeenCalled();
-    expect(onRun.mock.calls[0][0].config.capitalInicial).toBe(100000000);
+    expect(onRun.mock.calls[0]?.[0].config.capitalInicial).toBe(100000000);
   });
 });
