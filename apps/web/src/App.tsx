@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AppShell, type SectionId } from "./components/AppShell";
 import { SimulatePage } from "./features/simulate/SimulatePage";
 import { PlanNextYearPage } from "./features/plan/PlanNextYearPage";
-import { DataPage } from "./features/data/DataPage";
+import { ConfigPage } from "./features/config/ConfigPage";
 import { SavedRunsPage } from "./features/runs/SavedRunsPage";
 import { ScenarioDraftProvider } from "./state/scenario-draft";
 
@@ -13,7 +13,7 @@ function Shell() {
   const [section, setSection] = useState<SectionId>("config");
   return (
     <AppShell activeSection={section} onSectionChange={setSection}>
-      {section === "config" && <DataPage />}
+      {section === "config" && <ConfigPage onGoToParams={() => setSection("params")} />}
       {section === "params" && <SimulatePage />}
       {section === "simulation" && <SimulatePage />}
       {section === "plan" && <PlanNextYearPage />}
