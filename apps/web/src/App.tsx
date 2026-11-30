@@ -5,6 +5,7 @@ import { SimulatePage } from "./features/simulate/SimulatePage";
 import { PlanNextYearPage } from "./features/plan/PlanNextYearPage";
 import { DataPage } from "./features/data/DataPage";
 import { SavedRunsPage } from "./features/runs/SavedRunsPage";
+import { ScenarioDraftProvider } from "./state/scenario-draft";
 
 const queryClient = new QueryClient();
 
@@ -24,7 +25,9 @@ function Shell() {
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Shell />
+      <ScenarioDraftProvider>
+        <Shell />
+      </ScenarioDraftProvider>
     </QueryClientProvider>
   );
 }
