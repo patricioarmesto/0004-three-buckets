@@ -9,6 +9,8 @@ describe("AppShell", () => {
         <div>content</div>
       </AppShell>
     );
+    expect(screen.getByRole("navigation", { name: /secciones/i })).toBeInTheDocument();
+    expect(screen.getByRole("main")).toBeInTheDocument();
     const config = screen.getByRole("button", { name: /1 configuración/i });
     const params = screen.getByRole("button", { name: /2 parámetros/i });
     const sim = screen.getByRole("button", { name: /3 simulación/i });

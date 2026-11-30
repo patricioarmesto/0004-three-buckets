@@ -18,3 +18,16 @@ body {
   color: hsl(var(--foreground));
   font-family: "IBM Plex Sans", sans-serif;
 }
+
+:focus-visible {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

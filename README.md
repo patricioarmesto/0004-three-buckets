@@ -14,7 +14,7 @@ Shareable TypeScript/React webapp that ports the `patricioarmesto/tree-buckets` 
 - Guyton-Klinger withdrawal rules with preservation/prosperity guardrails
 - Historical simulation over bundled SPY/QQQ + bonos + inflation series
 - Plan-next-year mode (`--paso` semantics): no reindex, no B1 accrual, `ultimoRetRv` drives B2 refill rule
-- Web UI: charts, custom scenarios, data editing/import/export, share links, saved runs
+- Web UI (Tailwind + shadcn/ui): primary hierarchy **Configuración → Parámetros → Simulación**, plus secondary **Plan próximo año** and **Corridas guardadas**; charts, custom scenarios, data editing/import/export, share links, saved runs
 
 ## Local Development
 
