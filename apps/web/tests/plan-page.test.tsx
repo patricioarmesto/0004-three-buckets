@@ -33,7 +33,8 @@ function renderWithClient(ui: React.ReactElement) {
 describe("PlanNextYearPage", () => {
   it("shows plan action after submit", async () => {
     renderWithClient(<PlanNextYearPage />);
-    screen.getByRole("button", { name: /plan next year/i }).click();
+    expect(screen.getByRole("heading", { name: /plan próximo año/i })).toBeInTheDocument();
+    screen.getByRole("button", { name: /calcular plan|plan next year/i }).click();
     expect(await screen.findByText(/Guyton-Klinger/i)).toBeInTheDocument();
     expect(screen.getByText(/No vender B3/)).toBeInTheDocument();
   });
