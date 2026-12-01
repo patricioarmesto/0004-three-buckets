@@ -10,7 +10,7 @@ import { ConfigPage } from "./features/config/ConfigPage";
 import { SavedRunsPage } from "./features/runs/SavedRunsPage";
 import { readScenarioFromHash } from "./lib/share-link";
 import { ScenarioDraftProvider, useScenarioDraft } from "./state/scenario-draft";
-import { createInitialDraft, mergeConfig } from "./state/scenario-request";
+import { draftFromScenario } from "./state/scenario-request";
 
 const queryClient = new QueryClient();
 
@@ -27,18 +27,7 @@ function Shell() {
       setShareError(shared.error);
       return;
     }
-    const base = createInitialDraft();
-    loadDraft({
-      ...base,
-      preset: shared.scenario.preset ?? base.preset,
-      anioInicio: shared.scenario.anioInicio ?? base.anioInicio,
-      anioFin: shared.scenario.anioFin ?? base.anioFin,
-      configDefaults: mergeConfig(base.configDefaults, shared.scenario.config),
-      runOverrides: {},
-      ...(shared.scenario.customEquity ? { customEquity: shared.scenario.customEquity } : {}),
-      ...(shared.scenario.customBonos ? { customBonos: shared.scenario.customBonos } : {}),
-      ...(shared.scenario.customInflacion ? { customInflacion: shared.scenario.customInflacion } : {})
-    });
+    loadDraft((current) => draftFromScenario(shared.scenario, current));
     setSection("params");
   }, [loadDraft]);
 

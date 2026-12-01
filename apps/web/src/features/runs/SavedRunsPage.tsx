@@ -5,27 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { ScenarioDraft } from "@/state/scenario-request";
-import { createInitialDraft, mergeConfig } from "@/state/scenario-request";
-
-function draftFromRun(run: any): ScenarioDraft {
-  const base = createInitialDraft();
-  return {
-    ...base,
-    preset: run.scenario?.preset ?? base.preset,
-    anioInicio: run.scenario?.anioInicio ?? base.anioInicio,
-    anioFin: run.scenario?.anioFin ?? base.anioFin,
-    configDefaults: mergeConfig(base.configDefaults, run.scenario?.config),
-    runOverrides: {},
-    customEquity: run.scenario?.customEquity,
-    customBonos: run.scenario?.customBonos,
-    customInflacion: run.scenario?.customInflacion,
-    simulationResult: run.result
-  };
-}
+import { draftFromScenario } from "@/state/scenario-request";
+import { useScenarioDraft } from "@/state/scenario-draft";
 
 export function SavedRunsPage({ onLoadRun }: { onLoadRun?: (draft: ScenarioDraft) => void } = {}) {
   const runs = useRuns();
   const del = useDeleteRun();
+  const { draft } = useScenarioDraft();
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   return (
@@ -35,6 +21,7 @@ export function SavedRunsPage({ onLoadRun }: { onLoadRun?: (draft: ScenarioDraft
         <p className="text-sm text-muted-foreground">Cargá o eliminá corridas persistidas.</p>
       </div>
       <ErrorBanner error={runs.error} />
+      <ErrorBanner error={del.error} />
       <Card>
         <CardHeader><h3 className="font-medium">Historial</h3></CardHeader>
         <CardContent>
@@ -47,7 +34,7 @@ export function SavedRunsPage({ onLoadRun }: { onLoadRun?: (draft: ScenarioDraft
                   <div className="text-xs text-muted-foreground">{r.updatedAt}</div>
                 </div>
                 <div className="flex gap-2">
-                  <Button type="button" variant="outline" onClick={() => onLoadRun?.(draftFromRun(r))}>Cargar</Button>
+                  <Button type="button" variant="outline" onClick={() => onLoadRun?.(draftFromScenario(r.scenario ?? {}, draft, r.result))}>Cargar</Button>
                   <Button type="button" variant="outline" onClick={() => setPendingDelete(r.id)}>Eliminar</Button>
                 </div>
               </li>

@@ -49,3 +49,34 @@ export function buildSimulateRequest(draft: ScenarioDraft): SimulateRequest {
     ...(draft.customInflacion ? { customInflacion: draft.customInflacion } : {})
   };
 }
+
+export interface ImportedScenario {
+  preset?: "SPY" | "QQQ" | undefined;
+  anioInicio?: number | undefined;
+  anioFin?: number | undefined;
+  config?: ConfigPatch | undefined;
+  customEquity?: MarketSeries | undefined;
+  customBonos?: MarketSeries | undefined;
+  customInflacion?: MarketSeries | undefined;
+}
+
+export function draftFromScenario(
+  scenario: ImportedScenario,
+  base: ScenarioDraft = createInitialDraft(),
+  result?: unknown
+): ScenarioDraft {
+  const next: ScenarioDraft = {
+    ...base,
+    preset: scenario.preset ?? base.preset,
+    anioInicio: scenario.anioInicio ?? base.anioInicio,
+    anioFin: scenario.anioFin ?? base.anioFin,
+    runOverrides: scenario.config ? { ...mergeConfig(defaultConfig(), scenario.config) } : {}
+  };
+  for (const key of ["customEquity", "customBonos", "customInflacion"] as const) {
+    if (scenario[key] !== undefined) (next as any)[key] = scenario[key];
+    else delete (next as any)[key];
+  }
+  if (result !== undefined) (next as any).simulationResult = result;
+  else delete (next as any).simulationResult;
+  return next;
+}

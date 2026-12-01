@@ -1,22 +1,69 @@
-import { useSimulate } from "@/api/hooks";
+import { useState } from "react";
+import { useCreateRun, useSimulate } from "@/api/hooks";
 import { ErrorBanner } from "@/components/ErrorBanner";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { formatCentsUSD } from "@/lib/format";
+import { writeScenarioHash } from "@/lib/share-link";
 import { useScenarioDraft } from "@/state/scenario-draft";
+import { buildSimulateRequest } from "@/state/scenario-request";
 import { SimulationCharts } from "../simulate/SimulationCharts";
 import { SimulationTable } from "../simulate/SimulationTable";
+
+function rowsFromResult(result: unknown): any[] {
+  if (Array.isArray(result)) return result;
+  if (!result || typeof result !== "object") return [];
+  const rows = (result as { rows?: unknown }).rows;
+  return Array.isArray(rows) ? rows : [];
+}
 
 export function SimulationPage({ externalSim }: { externalSim?: ReturnType<typeof useSimulate> } = {}) {
   const localSim = useSimulate();
   const sim = externalSim ?? localSim;
+  const createRun = useCreateRun();
   const { draft } = useScenarioDraft();
-  const rows = sim.data?.rows ?? [];
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [saveName, setSaveName] = useState("Corrida");
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const rows = sim.data?.rows ?? rowsFromResult(draft.simulationResult);
+  const result = sim.data ?? (rows.length ? { rows } : null);
+
+  const onShare = async () => {
+    try {
+      const hash = writeScenarioHash({ schemaVersion: 1, scenario: buildSimulateRequest(draft) });
+      const url = `${window.location.origin}${window.location.pathname}${hash}`;
+      await navigator.clipboard?.writeText(url);
+      setNotice("Link copiado al portapapeles.");
+    } catch (e: any) {
+      setNotice(e?.message ?? "No se pudo generar el link.");
+    }
+  };
+
+  const onSave = () => {
+    setNotice(null);
+    createRun.mutate(
+      { name: saveName || "Corrida", schemaVersion: 1, scenario: buildSimulateRequest(draft), ...(result ? { result } : {}) },
+      {
+        onSuccess: () => { setSaveOpen(false); setNotice("Corrida guardada."); },
+      }
+    );
+  };
 
   return (
     <section className="grid gap-4">
-      <div>
-        <h2 className="text-xl font-semibold">Simulación</h2>
-        <p className="text-sm text-muted-foreground">Ejecutá la corrida y analizá resultados.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-semibold">Simulación</h2>
+          <p className="text-sm text-muted-foreground">Ejecutá la corrida y analizá resultados.</p>
+        </div>
+        <div className="flex gap-2">
+          <Button type="button" variant="outline" onClick={onShare}>Compartir</Button>
+          <Button type="button" variant="outline" onClick={() => setSaveOpen(true)}>Guardar corrida</Button>
+        </div>
       </div>
 
       <Card>
@@ -28,6 +75,8 @@ export function SimulationPage({ externalSim }: { externalSim?: ReturnType<typeo
       </Card>
 
       <ErrorBanner error={sim.error} />
+      <ErrorBanner error={createRun.error} />
+      {notice ? <p className="text-sm text-muted-foreground">{notice}</p> : null}
 
       {!rows.length ? (
         <Card>
@@ -47,6 +96,23 @@ export function SimulationPage({ externalSim }: { externalSim?: ReturnType<typeo
           <SimulationTable rows={rows} />
         </>
       )}
+
+      <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Guardar corrida</DialogTitle>
+            <DialogDescription>Guardá el escenario y el resultado actual.</DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-2">
+            <Label htmlFor="run-name">Nombre de corrida</Label>
+            <Input id="run-name" aria-label="Nombre de corrida" value={saveName} onChange={(e) => setSaveName(e.target.value)} />
+          </div>
+          <div className="mt-4 flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setSaveOpen(false)}>Cancelar</Button>
+            <Button onClick={onSave} disabled={createRun.isPending}>Confirmar guardado</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

@@ -1,14 +1,16 @@
 import type { SimulateRequest } from "@three-buckets/shared";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { ConfigFields } from "@/components/ConfigFields";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { buildSimulateRequest, getEffectiveConfig } from "@/state/scenario-request";
 import { useScenarioDraft } from "@/state/scenario-draft";
 
 export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => void }) {
-  const { draft, setDraft, updateRunOverrides } = useScenarioDraft();
+  const { draft, setDraft, updateRunOverrides, resetRunOverrides } = useScenarioDraft();
   const effective = getEffectiveConfig(draft);
+  const modifiedKeys = new Set(Object.keys(draft.runOverrides) as Array<keyof typeof effective>);
 
   return (
     <section className="grid gap-4 lg:grid-cols-[1fr_320px]">
@@ -19,44 +21,47 @@ export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => voi
         </CardHeader>
         <CardContent>
           <form
-            className="grid gap-3 max-w-xl"
+            className="grid gap-3 max-w-3xl"
             onSubmit={(e) => {
               e.preventDefault();
               onRun(buildSimulateRequest(draft));
             }}
           >
-            <div className="grid gap-1">
-              <Label htmlFor="preset">Preset</Label>
-              <select
-                id="preset"
-                aria-label="Preset"
-                className="h-9 rounded-md border border-border bg-card px-3 text-sm"
-                value={draft.preset}
-                onChange={(e) => setDraft((d) => ({ ...d, preset: e.target.value as "SPY" | "QQQ" }))}
-              >
-                <option value="SPY">SPY</option>
-                <option value="QQQ">QQQ</option>
-              </select>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-1">
+                <Label htmlFor="preset">Preset</Label>
+                <select
+                  id="preset"
+                  aria-label="Preset"
+                  className="h-9 rounded-md border border-border bg-card px-3 text-sm"
+                  value={draft.preset}
+                  onChange={(e) => setDraft((d) => ({ ...d, preset: e.target.value as "SPY" | "QQQ" }))}
+                >
+                  <option value="SPY">SPY</option>
+                  <option value="QQQ">QQQ</option>
+                </select>
+              </div>
+              <div className="grid gap-1">
+                <Label htmlFor="anio-inicio">Año inicio</Label>
+                <Input id="anio-inicio" aria-label="Año inicio" type="number" value={draft.anioInicio} onChange={(e) => setDraft((d) => ({ ...d, anioInicio: Number(e.target.value) }))} />
+              </div>
+              <div className="grid gap-1">
+                <Label htmlFor="anio-fin">Año fin</Label>
+                <Input id="anio-fin" aria-label="Año fin" type="number" value={draft.anioFin} onChange={(e) => setDraft((d) => ({ ...d, anioFin: Number(e.target.value) }))} />
+              </div>
             </div>
-            <div className="grid gap-1">
-              <Label htmlFor="anio-inicio">Año inicio</Label>
-              <Input id="anio-inicio" aria-label="Año inicio" type="number" value={draft.anioInicio} onChange={(e) => setDraft((d) => ({ ...d, anioInicio: Number(e.target.value) }))} />
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+              <h3 className="font-medium">Overrides de esta corrida</h3>
+              <Button type="button" variant="outline" onClick={resetRunOverrides}>Restablecer overrides</Button>
             </div>
-            <div className="grid gap-1">
-              <Label htmlFor="anio-fin">Año fin</Label>
-              <Input id="anio-fin" aria-label="Año fin" type="number" value={draft.anioFin} onChange={(e) => setDraft((d) => ({ ...d, anioFin: Number(e.target.value) }))} />
-            </div>
-            <div className="grid gap-1">
-              <Label htmlFor="retiro-override">Retiro mensual objetivo (override)</Label>
-              <Input
-                id="retiro-override"
-                aria-label="Retiro mensual override"
-                type="number"
-                value={Math.round((draft.runOverrides.retiroMensualObjetivo ?? effective.retiroMensualObjetivo) / 100)}
-                onChange={(e) => updateRunOverrides({ retiroMensualObjetivo: Math.round(Number(e.target.value || 0) * 100) })}
-              />
-              {draft.runOverrides.retiroMensualObjetivo !== undefined ? <span className="text-xs text-muted-foreground">Modificado respecto a defaults</span> : null}
-            </div>
+            <ConfigFields
+              values={effective}
+              onChange={updateRunOverrides}
+              idPrefix="params"
+              modifiedKeys={modifiedKeys}
+            />
+
             <Button type="submit">Ejecutar simulación</Button>
           </form>
         </CardContent>
@@ -69,6 +74,7 @@ export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => voi
           <div>Rango: <span className="text-foreground">{draft.anioInicio}–{draft.anioFin}</span></div>
           <div>Capital inicial: <span className="text-foreground">${Math.round(effective.capitalInicial / 100).toLocaleString("en-US")}</span></div>
           <div>Retiro mensual: <span className="text-foreground">${Math.round(effective.retiroMensualObjetivo / 100).toLocaleString("en-US")}</span></div>
+          <div>Overrides activos: <span className="text-foreground">{modifiedKeys.size}</span></div>
         </CardContent>
       </Card>
     </section>

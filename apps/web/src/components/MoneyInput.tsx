@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { centsToDollarString, dollarInputToCents } from "@three-buckets/shared";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,11 +12,12 @@ export function MoneyInput({
   cents: number;
   onChange: (cents: number) => void;
 }) {
+  const id = useId();
   return (
     <div className="grid gap-1 mb-2">
-      <Label>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <Input
-        aria-label={label}
+        id={id}
         defaultValue={centsToDollarString(cents)}
         onBlur={(e) => {
           try {
