@@ -39,7 +39,7 @@ describe("ConfigPage", () => {
     expect(screen.getByText(/cobertura SPY: 2000–2026/i)).toBeInTheDocument();
     expect(screen.getByText(/2026 es YTD/i)).toBeInTheDocument();
     const capitalInput = screen.getByLabelText(/capital inicial/i) as HTMLInputElement;
-    expect(capitalInput.value.replace(/\u00a0/g, " ")).toContain("1.000.000");
+    expect(capitalInput.value.replace(/\u00a0/g, " ")).toContain("$1,000,000.00");
     fireEvent.change(capitalInput, { target: { value: "1200000" } });
     fireEvent.blur(capitalInput);
     expect(screen.getByTestId("capital").textContent).toBe("120000000");

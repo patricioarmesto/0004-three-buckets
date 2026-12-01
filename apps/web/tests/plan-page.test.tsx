@@ -31,10 +31,10 @@ function renderWithClient(ui: React.ReactElement) {
 }
 
 describe("PlanNextYearPage", () => {
-  it("uses ARS money inputs and shows plan action after submit", async () => {
+  it("uses USD money inputs and shows plan action after submit", async () => {
     renderWithClient(<PlanNextYearPage />);
     const b1 = screen.getByLabelText(/^Bucket 1$/i) as HTMLInputElement;
-    expect(b1.value.replace(/\u00a0/g, " ")).toContain("60.000");
+    expect(b1.value.replace(/\u00a0/g, " ")).toContain("$60,000.00");
 
     fireEvent.change(b1, { target: { value: "70000" } });
     fireEvent.blur(b1);

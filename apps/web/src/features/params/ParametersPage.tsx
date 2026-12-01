@@ -1,5 +1,5 @@
 import type { SimulateRequest } from "@three-buckets/shared";
-import { formatMoneyAR } from "@three-buckets/shared";
+import { formatMoneyUSD } from "@three-buckets/shared";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -61,8 +61,8 @@ export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => voi
         <CardContent className="text-sm text-muted-foreground grid gap-1">
           <div>Preset: <span className="text-foreground">{draft.preset}</span></div>
           <div>Rango: <span className="text-foreground">{draft.anioInicio}–{draft.anioFin}</span></div>
-          <div>Capital inicial: <span className="text-foreground font-mono">{formatMoneyAR(effective.capitalInicial)}</span></div>
-          <div>Retiro mensual: <span className="text-foreground font-mono">{formatMoneyAR(effective.retiroMensualObjetivo)}</span></div>
+          <div>Capital inicial: <span className="text-foreground font-mono">{formatMoneyUSD(effective.capitalInicial)}</span></div>
+          <div>Retiro mensual: <span className="text-foreground font-mono">{formatMoneyUSD(effective.retiroMensualObjetivo)}</span></div>
         </CardContent>
       </Card>
     </section>

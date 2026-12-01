@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { formatMoneyAR, parseMoneyAR } from "@three-buckets/shared";
+import { useState } from "react";
 import { usePlanNextYear } from "@/api/hooks";
 import { ErrorBanner } from "@/components/ErrorBanner";
+import { MoneyInput } from "@/components/MoneyInput";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -31,52 +31,7 @@ const DEFAULT_FORM = {
   prevRetRv: -15
 };
 
-function MoneyFieldInput({
-  id,
-  label,
-  cents,
-  onChange
-}: {
-  id: string;
-  label: string;
-  cents: number;
-  onChange: (next: number) => void;
-}) {
-  const [text, setText] = useState(() => formatMoneyAR(cents));
-  useEffect(() => {
-    setText(formatMoneyAR(cents));
-  }, [cents]);
-
-  return (
-    <div className="grid gap-1">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        type="text"
-        inputMode="decimal"
-        value={text}
-        onFocus={(e) => e.currentTarget.select()}
-        onChange={(e) => {
-          setText(e.target.value);
-          try {
-            onChange(parseMoneyAR(e.target.value));
-          } catch {
-            // wait for blur/valid input
-          }
-        }}
-        onBlur={() => {
-          try {
-            const next = parseMoneyAR(text);
-            onChange(next);
-            setText(formatMoneyAR(next));
-          } catch {
-            setText(formatMoneyAR(cents));
-          }
-        }}
-      />
-    </div>
-  );
-}
+/* Money inputs use shared MoneyInput component */
 
 export function PlanNextYearPage() {
   const plan = usePlanNextYear();
@@ -105,13 +60,14 @@ export function PlanNextYearPage() {
           >
             {FIELDS.map(({ key, label, kind }) =>
               kind === "money" ? (
-                <MoneyFieldInput
-                  key={key}
-                  id={key}
-                  label={label}
-                  cents={form[key as MoneyField]}
-                  onChange={(next) => setForm({ ...form, [key]: next })}
-                />
+                <div key={key} className="grid gap-1">
+                  <Label htmlFor={key}>{label}</Label>
+                  <MoneyInput
+                    id={key}
+                    cents={form[key as MoneyField]}
+                    onChange={(next) => setForm({ ...form, [key]: next })}
+                  />
+                </div>
               ) : (
                 <div key={key} className="grid gap-1">
                   <Label htmlFor={key}>{label}</Label>

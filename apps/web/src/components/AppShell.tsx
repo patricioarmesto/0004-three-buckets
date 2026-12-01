@@ -75,7 +75,7 @@ export function AppShell({
             </div>
           </div>
           <div className="flex items-center gap-3 self-start">
-            <p className="hidden text-xs text-muted-foreground lg:block lg:text-right">Cifras en pesos AR · Datos históricos con 2026 YTD donde aplica</p>
+            <p className="hidden text-xs text-muted-foreground lg:block lg:text-right">Cifras en USD · Datos históricos con 2026 YTD donde aplica</p>
             <Button
               type="button"
               variant="outline"
@@ -88,7 +88,7 @@ export function AppShell({
             </Button>
           </div>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground lg:hidden">Cifras en pesos AR · Datos históricos con 2026 YTD donde aplica</p>
+        <p className="mt-3 text-xs text-muted-foreground lg:hidden">Cifras en USD · Datos históricos con 2026 YTD donde aplica</p>
         <nav aria-label="Secciones" className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">{PRIMARY.map((i) => navButton(i, true))}</div>
           <div className="flex flex-wrap gap-2">{SECONDARY.map((i) => navButton(i, false))}</div>
