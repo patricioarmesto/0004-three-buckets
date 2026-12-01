@@ -76,9 +76,10 @@ export function ConfigPage({ onGoToParams }: { onGoToParams?: () => void }) {
 
   return (
     <section className="grid gap-4">
-      <div>
-        <h2 className="text-xl font-semibold">Configuración</h2>
-        <p className="text-sm text-muted-foreground">Definí defaults y datos antes de correr la simulación.</p>
+      <div className="max-w-3xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Paso 1</p>
+        <h2 className="mt-1 text-2xl font-semibold tracking-tight">Configuración</h2>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">Definí los defaults del modelo y los datos de mercado. Estos valores se usan como base al crear una corrida.</p>
       </div>
 
       <Card>
@@ -131,8 +132,8 @@ export function ConfigPage({ onGoToParams }: { onGoToParams?: () => void }) {
         </CardContent>
       </Card>
 
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">Configuración base lista para parametrizar.</p>
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card px-4 py-4 shadow-panel sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-muted-foreground">Configuración base lista. El siguiente paso es ajustar parámetros de corrida.</p>
         {onGoToParams ? <Button type="button" onClick={onGoToParams}>Ir a Parámetros</Button> : null}
       </div>
     </section>

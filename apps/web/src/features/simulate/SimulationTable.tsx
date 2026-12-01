@@ -6,23 +6,30 @@ export function SimulationTable({ rows }: { rows: any[] }) {
     <Card>
       <CardHeader><h3 className="font-medium">Detalle anual</h3></CardHeader>
       <CardContent className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full min-w-[760px] text-sm">
           <thead className="text-left text-muted-foreground border-b border-border">
             <tr>
-              <th className="py-2 pr-2">Año</th><th className="py-2 pr-2">Retiro</th><th className="py-2 pr-2">Tasa</th><th className="py-2 pr-2">GK</th><th className="py-2 pr-2">B1</th><th className="py-2 pr-2">B2</th><th className="py-2 pr-2">B3</th><th className="py-2">Total</th>
+              <th className="py-2 pr-3 font-medium">Año</th>
+              <th className="py-2 pr-3 font-medium">Retiro</th>
+              <th className="py-2 pr-3 font-medium">Tasa</th>
+              <th className="py-2 pr-3 font-medium">GK</th>
+              <th className="py-2 pr-3 font-medium">B1</th>
+              <th className="py-2 pr-3 font-medium">B2</th>
+              <th className="py-2 pr-3 font-medium">B3</th>
+              <th className="py-2 font-medium">Total</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.anio} className="border-b border-border/60">
-                <td className="py-1.5 pr-2 font-mono">{r.anio}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.retiroFinal)}</td>
-                <td className="py-1.5 pr-2 font-mono">{(r.tasaRetiro * 100).toFixed(2)}%</td>
-                <td className="py-1.5 pr-2">{r.gkAccion}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.b1)}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.b2)}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.b3)}</td>
-                <td className="py-1.5 font-mono">{formatMoneyARS(r.total)}</td>
+              <tr key={r.anio} className="border-b border-border/60 align-top">
+                <td className="py-2 pr-3 font-mono tabular-nums">{r.anio}</td>
+                <td className="py-2 pr-3 font-mono tabular-nums">{formatMoneyARS(r.retiroFinal)}</td>
+                <td className="py-2 pr-3 font-mono tabular-nums">{(r.tasaRetiro * 100).toFixed(2)}%</td>
+                <td className="py-2 pr-3 text-foreground">{r.gkAccion}</td>
+                <td className="py-2 pr-3 font-mono tabular-nums">{formatMoneyARS(r.b1)}</td>
+                <td className="py-2 pr-3 font-mono tabular-nums">{formatMoneyARS(r.b2)}</td>
+                <td className="py-2 pr-3 font-mono tabular-nums">{formatMoneyARS(r.b3)}</td>
+                <td className="py-2 font-mono tabular-nums">{formatMoneyARS(r.total)}</td>
               </tr>
             ))}
           </tbody>

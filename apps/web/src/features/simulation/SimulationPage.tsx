@@ -56,9 +56,10 @@ export function SimulationPage({ externalSim }: { externalSim?: ReturnType<typeo
   return (
     <section className="grid gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-semibold">Simulación</h2>
-          <p className="text-sm text-muted-foreground">Ejecutá la corrida y analizá resultados.</p>
+        <div className="max-w-3xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Paso 3</p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight">Simulación</h2>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">Ejecutá la corrida y analizá KPIs, evolución de buckets y detalle anual.</p>
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={onShare}>Compartir</Button>

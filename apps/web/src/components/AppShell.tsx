@@ -30,21 +30,28 @@ export function AppShell({
       type="button"
       variant={activeSection === item.id ? "default" : "outline"}
       aria-pressed={activeSection === item.id}
-      className={cn(!primary && "text-muted-foreground")}
+      className={cn(!primary && activeSection !== item.id && "text-muted-foreground")}
       onClick={() => onSectionChange(item.id)}
     >
       {item.label}
     </Button>
   );
   return (
-    <main data-testid="app-shell" className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <header className="mb-6 border-b border-border pb-4">
-        <p className="font-mono text-xs text-muted-foreground">0004 / PLANIFICADOR</p>
-        <h1 className="text-2xl font-semibold tracking-tight">0004 Three Buckets</h1>
-        <p className="text-sm text-muted-foreground">Planificador de retiro · 3 buckets + Guyton-Klinger</p>
-        <nav aria-label="Secciones" className="mt-4 flex flex-wrap items-center gap-2">
+    <main data-testid="app-shell" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+      <header className="mb-8 rounded-xl border border-border bg-card/80 px-5 py-5 shadow-panel backdrop-blur-sm sm:px-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">0004 / Planificador</p>
+        <div className="mt-2 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">0004 Three Buckets</h1>
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+              Planificador de retiro con estrategia de 3 buckets y reglas Guyton-Klinger. Configurá defaults, definí la corrida y analizá resultados.
+            </p>
+          </div>
+          <p className="text-xs text-muted-foreground lg:text-right">Cifras en pesos AR · Datos históricos con 2026 YTD donde aplica</p>
+        </div>
+        <nav aria-label="Secciones" className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">{PRIMARY.map((i) => navButton(i, true))}</div>
-          <div className="ml-auto flex flex-wrap gap-2">{SECONDARY.map((i) => navButton(i, false))}</div>
+          <div className="flex flex-wrap gap-2">{SECONDARY.map((i) => navButton(i, false))}</div>
         </nav>
       </header>
       {children}
