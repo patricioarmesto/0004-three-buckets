@@ -3,7 +3,6 @@ import type { MarketSeries, SimulateRequest } from "@three-buckets/shared";
 
 export interface ScenarioDraft {
   configDefaults: Config;
-  runOverrides: Partial<Config>;
   preset: "SPY" | "QQQ";
   anioInicio: number;
   anioFin: number;
@@ -16,7 +15,6 @@ export interface ScenarioDraft {
 export function createInitialDraft(): ScenarioDraft {
   return {
     configDefaults: defaultConfig(),
-    runOverrides: {},
     preset: "SPY",
     anioInicio: 2000,
     anioFin: 2024
@@ -35,7 +33,7 @@ export function mergeConfig(base: Config, patch?: ConfigPatch): Config {
 }
 
 export function getEffectiveConfig(draft: ScenarioDraft): Config {
-  return mergeConfig(draft.configDefaults, draft.runOverrides);
+  return draft.configDefaults;
 }
 
 export function buildSimulateRequest(draft: ScenarioDraft): SimulateRequest {
@@ -43,7 +41,7 @@ export function buildSimulateRequest(draft: ScenarioDraft): SimulateRequest {
     preset: draft.preset,
     anioInicio: draft.anioInicio,
     anioFin: draft.anioFin,
-    config: getEffectiveConfig(draft),
+    config: draft.configDefaults,
     ...(draft.customEquity ? { customEquity: draft.customEquity } : {}),
     ...(draft.customBonos ? { customBonos: draft.customBonos } : {}),
     ...(draft.customInflacion ? { customInflacion: draft.customInflacion } : {})
@@ -67,10 +65,10 @@ export function draftFromScenario(
 ): ScenarioDraft {
   const next: ScenarioDraft = {
     ...base,
+    configDefaults: mergeConfig(base.configDefaults, scenario.config),
     preset: scenario.preset ?? base.preset,
     anioInicio: scenario.anioInicio ?? base.anioInicio,
-    anioFin: scenario.anioFin ?? base.anioFin,
-    runOverrides: scenario.config ? { ...mergeConfig(defaultConfig(), scenario.config) } : {}
+    anioFin: scenario.anioFin ?? base.anioFin
   };
   for (const key of ["customEquity", "customBonos", "customInflacion"] as const) {
     if (scenario[key] !== undefined) (next as any)[key] = scenario[key];

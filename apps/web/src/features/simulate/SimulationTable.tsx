@@ -13,9 +13,9 @@ export function SimulationTable({ rows }: { rows: any[] }) {
               <th className="py-2 pr-3 font-medium">Retiro</th>
               <th className="py-2 pr-3 font-medium">Tasa</th>
               <th className="py-2 pr-3 font-medium">GK</th>
-              <th className="py-2 pr-3 font-medium">B1</th>
-              <th className="py-2 pr-3 font-medium">B2</th>
-              <th className="py-2 pr-3 font-medium">B3</th>
+              <th className="py-2 pr-3 font-medium">Bucket 1</th>
+              <th className="py-2 pr-3 font-medium">Bucket 2</th>
+              <th className="py-2 pr-3 font-medium">Bucket 3</th>
               <th className="py-2 font-medium">Total</th>
             </tr>
           </thead>

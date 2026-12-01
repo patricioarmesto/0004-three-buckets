@@ -12,9 +12,9 @@ const MONEY_FIELDS = ["b1", "b2", "b3", "retiroMensual", "gastosEsenciales"] as 
 type MoneyField = (typeof MONEY_FIELDS)[number];
 
 const FIELDS: Array<{ key: keyof typeof DEFAULT_FORM; label: string; kind: "money" | "number" | "percent" }> = [
-  { key: "b1", label: "B1", kind: "money" },
-  { key: "b2", label: "B2", kind: "money" },
-  { key: "b3", label: "B3", kind: "money" },
+  { key: "b1", label: "Bucket 1", kind: "money" },
+  { key: "b2", label: "Bucket 2", kind: "money" },
+  { key: "b3", label: "Bucket 3", kind: "money" },
   { key: "retiroMensual", label: "Retiro mensual", kind: "money" },
   { key: "gastosEsenciales", label: "Gastos esenciales", kind: "money" },
   { key: "aniosRestantes", label: "Años restantes", kind: "number" },

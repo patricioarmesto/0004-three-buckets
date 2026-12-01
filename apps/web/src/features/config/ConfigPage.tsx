@@ -3,7 +3,7 @@ import { usePresets } from "@/api/hooks";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ConfigFields } from "@/components/ConfigFields";
+import { BASE_CONFIG_FIELDS, ConfigFields, GK_CONFIG_FIELDS } from "@/components/ConfigFields";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { parseSeriesCsv, seriesToCsv } from "@/lib/csv";
@@ -83,9 +83,70 @@ export function ConfigPage({ onGoToParams }: { onGoToParams?: () => void }) {
       </div>
 
       <Card>
+        <CardHeader>
+          <h3 className="font-medium">Cómo funciona el sistema</h3>
+          <p className="text-sm leading-6 text-muted-foreground">
+            El simulador modela una estrategia de retiro con 3 buckets y reglas Guyton-Klinger.
+          </p>
+        </CardHeader>
+        <CardContent className="grid gap-3 text-sm text-muted-foreground md:grid-cols-3">
+          <div className="rounded-lg border border-border bg-background/60 p-3">
+            <p className="font-medium text-foreground">Buckets</p>
+            <p className="mt-1 leading-6">
+              Bucket 1 es colchón de liquidez para gastos esenciales. Bucket 2 es reserva de retiros. Bucket 3 busca crecimiento de largo plazo.
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-background/60 p-3">
+            <p className="font-medium text-foreground">Flujo anual</p>
+            <p className="mt-1 leading-6">
+              Cada año aplica retornos, calcula el retiro, ajusta por Guyton-Klinger, paga en cascada Bucket 1 → Bucket 2 → Bucket 3 y ejecuta recargas o rebalanceos según reglas.
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-background/60 p-3">
+            <p className="font-medium text-foreground">Parámetros</p>
+            <p className="mt-1 leading-6">
+              Configurá defaults base, definí overrides por corrida en Parámetros y usá series de mercado por preset o CSV custom.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
         <CardHeader><h3 className="font-medium">Defaults de simulación</h3></CardHeader>
         <CardContent>
-          <ConfigFields values={draft.configDefaults} onChange={updateDefaults} idPrefix="config" />
+          <ConfigFields values={draft.configDefaults} onChange={updateDefaults} idPrefix="config" fields={BASE_CONFIG_FIELDS} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <h3 className="font-medium">Guyton-Klinger (GK)</h3>
+          <p className="text-sm leading-6 text-muted-foreground">
+            Reglas de ajuste del retiro anual según la tasa de retiro actual frente a la tasa inicial.
+          </p>
+        </CardHeader>
+        <CardContent className="grid gap-4">
+          <div className="grid gap-3 text-sm text-muted-foreground sm:grid-cols-3">
+            <div className="rounded-lg border border-border bg-background/60 p-3">
+              <p className="font-medium text-foreground">Preservación</p>
+              <p className="mt-1 leading-6">
+                Si la tasa actual supera el umbral de preservación y quedan más años que el mínimo configurado, aplica el recorte GK.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border bg-background/60 p-3">
+              <p className="font-medium text-foreground">Prosperidad</p>
+              <p className="mt-1 leading-6">
+                Si la tasa actual cae por debajo del umbral de prosperidad, aplica el aumento GK.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border bg-background/60 p-3">
+              <p className="font-medium text-foreground">Mínimo de años</p>
+              <p className="mt-1 leading-6">
+                El recorte por preservación se bloquea cuando los años restantes son iguales o menores al mínimo configurado.
+              </p>
+            </div>
+          </div>
+          <ConfigFields values={draft.configDefaults} onChange={updateDefaults} idPrefix="config-gk" fields={GK_CONFIG_FIELDS} />
         </CardContent>
       </Card>
 

@@ -37,13 +37,12 @@ describe("SavedRunsPage", () => {
     }
   });
 
-  it("loads a saved run into overrides with its result", () => {
+  it("loads a saved run into draft config and result", () => {
     const onLoadRun = vi.fn();
     renderPage(onLoadRun);
     fireEvent.click(screen.getByRole("button", { name: /cargar/i }));
     const draft = onLoadRun.mock.calls[0]?.[0];
-    expect(draft.runOverrides.capitalInicial).toBe(150000000);
-    expect(draft.configDefaults.capitalInicial).not.toBe(150000000);
+    expect(draft.configDefaults.capitalInicial).toBe(150000000);
     expect(draft.simulationResult).toBe(savedResult);
   });
 });

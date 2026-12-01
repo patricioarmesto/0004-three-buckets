@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --background: 210 24% 97%;
   --foreground: 214 32% 14%;
   --card: 0 0% 100%;
@@ -12,11 +13,34 @@
   --accent: 208 56% 33%;
   --accent-soft: 208 45% 94%;
   --danger: 7 58% 42%;
+  --chart-grid: 214 18% 84%;
+  --chart-1: 214 14% 52%;
+  --chart-2: 35 72% 38%;
+  --chart-3: 152 44% 33%;
+  --chart-4: 208 56% 36%;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 220 24% 10%;
+  --foreground: 210 20% 94%;
+  --card: 220 20% 13%;
+  --muted: 218 18% 18%;
+  --muted-foreground: 214 12% 68%;
+  --border: 216 14% 24%;
+  --accent: 205 72% 58%;
+  --accent-soft: 208 45% 18%;
+  --danger: 4 72% 66%;
+  --chart-grid: 216 14% 24%;
+  --chart-1: 214 10% 65%;
+  --chart-2: 38 80% 62%;
+  --chart-3: 152 48% 56%;
+  --chart-4: 205 72% 62%;
 }
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, hsl(210 28% 98%) 0%, hsl(var(--background)) 100%);
+  background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background)) 100%);
   color: hsl(var(--foreground));
   font-family: "IBM Plex Sans", sans-serif;
   font-feature-settings: "tnum" 1, "ss01" 1;

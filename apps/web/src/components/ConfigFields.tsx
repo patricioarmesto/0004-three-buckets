@@ -15,22 +15,27 @@ interface FieldSpec {
   hint?: string;
 }
 
-export const CONFIG_FIELDS: FieldSpec[] = [
+export const BASE_CONFIG_FIELDS: FieldSpec[] = [
   { key: "capitalInicial", label: "Capital inicial", kind: "money", hint: "Monto en pesos" },
   { key: "gastosEsencialesMensuales", label: "Gastos esenciales mensuales", kind: "money", hint: "Monto mensual en pesos" },
   { key: "retiroMensualObjetivo", label: "Retiro mensual objetivo", kind: "money", hint: "Monto mensual en pesos" },
-  { key: "pesoB1MesesEsenciales", label: "Meses esenciales en B1", kind: "number" },
-  { key: "umbralVentaForzadaB2Meses", label: "Umbral de venta forzada B2 (meses)", kind: "number" },
+  { key: "pesoB1MesesEsenciales", label: "Meses esenciales en Bucket 1", kind: "number" },
+  { key: "umbralVentaForzadaB2Meses", label: "Umbral de venta forzada Bucket 2 (meses)", kind: "number" },
+  { key: "pesoObjetivoB2Pct", label: "Objetivo Bucket 2 (%)", kind: "percent", step: "0.01" },
+  { key: "pesoObjetivoB3Pct", label: "Objetivo Bucket 3 (%)", kind: "percent", step: "0.01" },
+  { key: "bandaRebalanceoB3Pct", label: "Banda de rebalanceo Bucket 3 (%)", kind: "percent", step: "0.01" },
+  { key: "retornoB1Pct", label: "Retorno Bucket 1 (%)", kind: "percent", step: "0.01" }
+];
+
+export const GK_CONFIG_FIELDS: FieldSpec[] = [
   { key: "gkAniosMinimosPreservacion", label: "GK años mínimos preservación", kind: "number" },
-  { key: "pesoObjetivoB2Pct", label: "Objetivo B2 (%)", kind: "percent", step: "0.01" },
-  { key: "pesoObjetivoB3Pct", label: "Objetivo B3 (%)", kind: "percent", step: "0.01" },
-  { key: "bandaRebalanceoB3Pct", label: "Banda de rebalanceo B3 (%)", kind: "percent", step: "0.01" },
   { key: "gkUmbralPreservacion", label: "GK umbral de preservación (%)", kind: "percent", step: "0.01" },
   { key: "gkUmbralProsperidad", label: "GK umbral de prosperidad (%)", kind: "percent", step: "0.01" },
   { key: "gkRecortePct", label: "GK recorte (%)", kind: "percent", step: "0.01" },
-  { key: "gkAumentoPct", label: "GK aumento (%)", kind: "percent", step: "0.01" },
-  { key: "retornoB1Pct", label: "Retorno B1 (%)", kind: "percent", step: "0.01" }
+  { key: "gkAumentoPct", label: "GK aumento (%)", kind: "percent", step: "0.01" }
 ];
+
+export const CONFIG_FIELDS: FieldSpec[] = [...BASE_CONFIG_FIELDS, ...GK_CONFIG_FIELDS];
 
 function toInputValue(kind: FieldKind, value: number): string {
   if (kind === "money") return formatMoneyAR(value);
@@ -98,16 +103,18 @@ export function ConfigFields({
   values,
   onChange,
   idPrefix,
-  modifiedKeys
+  modifiedKeys,
+  fields = CONFIG_FIELDS
 }: {
   values: Config;
   onChange: (patch: Partial<Config>) => void;
   idPrefix: string;
   modifiedKeys?: ReadonlySet<keyof Config>;
+  fields?: FieldSpec[];
 }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      {CONFIG_FIELDS.map((field) => {
+      {fields.map((field) => {
         const id = `${idPrefix}-${field.key}`;
         const modified = modifiedKeys?.has(field.key) ?? false;
         return (

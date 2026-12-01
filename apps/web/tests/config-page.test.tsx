@@ -30,9 +30,11 @@ function Probe() {
 describe("ConfigPage", () => {
   it("edits simulation defaults and exposes coverage notes", () => {
     render(<ScenarioDraftProvider><ConfigPage /><Probe /></ScenarioDraftProvider>);
+    expect(screen.getByRole("heading", { name: /cómo funciona el sistema/i })).toBeInTheDocument();
+    expect(screen.getByText(/estrategia de retiro con 3 buckets/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/capital inicial/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/umbral de venta forzada B2 \(meses\)/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/banda de rebalanceo B3 \(%\)/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/umbral de venta forzada Bucket 2 \(meses\)/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/banda de rebalanceo Bucket 3 \(%\)/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/GK recorte \(%\)/i)).toBeInTheDocument();
     expect(screen.getByText(/cobertura SPY: 2000–2026/i)).toBeInTheDocument();
     expect(screen.getByText(/2026 es YTD/i)).toBeInTheDocument();

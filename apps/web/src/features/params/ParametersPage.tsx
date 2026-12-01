@@ -2,16 +2,14 @@ import type { SimulateRequest } from "@three-buckets/shared";
 import { formatMoneyAR } from "@three-buckets/shared";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ConfigFields } from "@/components/ConfigFields";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { buildSimulateRequest, getEffectiveConfig } from "@/state/scenario-request";
 import { useScenarioDraft } from "@/state/scenario-draft";
 
 export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => void }) {
-  const { draft, setDraft, updateRunOverrides, resetRunOverrides } = useScenarioDraft();
+  const { draft, setDraft } = useScenarioDraft();
   const effective = getEffectiveConfig(draft);
-  const modifiedKeys = new Set(Object.keys(draft.runOverrides) as Array<keyof typeof effective>);
 
   return (
     <section className="grid gap-4 lg:grid-cols-[1fr_320px]">
@@ -19,7 +17,7 @@ export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => voi
         <CardHeader>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Paso 2</p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight">Parámetros</h2>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">Definí la corrida sobre la configuración base. Los overrides solo aplican a esta corrida.</p>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">Definí el rango y preset de la corrida. La simulación usará la configuración base definida en el paso anterior.</p>
         </CardHeader>
         <CardContent>
           <form
@@ -53,17 +51,6 @@ export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => voi
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-              <h3 className="font-medium">Overrides de esta corrida</h3>
-              <Button type="button" variant="outline" onClick={resetRunOverrides}>Restablecer overrides</Button>
-            </div>
-            <ConfigFields
-              values={effective}
-              onChange={updateRunOverrides}
-              idPrefix="params"
-              modifiedKeys={modifiedKeys}
-            />
-
             <Button type="submit">Ejecutar simulación</Button>
           </form>
         </CardContent>
@@ -76,7 +63,6 @@ export function ParametersPage({ onRun }: { onRun: (req: SimulateRequest) => voi
           <div>Rango: <span className="text-foreground">{draft.anioInicio}–{draft.anioFin}</span></div>
           <div>Capital inicial: <span className="text-foreground font-mono">{formatMoneyAR(effective.capitalInicial)}</span></div>
           <div>Retiro mensual: <span className="text-foreground font-mono">{formatMoneyAR(effective.retiroMensualObjetivo)}</span></div>
-          <div>Overrides activos: <span className="text-foreground">{modifiedKeys.size}</span></div>
         </CardContent>
       </Card>
     </section>
