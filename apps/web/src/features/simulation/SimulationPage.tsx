@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatCentsUSD } from "@/lib/format";
+import { formatMoneyARS } from "@/lib/format";
 import { writeScenarioHash } from "@/lib/share-link";
 import { useScenarioDraft } from "@/state/scenario-draft";
 import { buildSimulateRequest } from "@/state/scenario-request";
@@ -87,8 +87,8 @@ export function SimulationPage({ externalSim }: { externalSim?: ReturnType<typeo
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Card><CardHeader className="pb-1 text-sm text-muted-foreground">Capital final</CardHeader><CardContent className="text-lg font-semibold font-mono">{formatCentsUSD(rows.at(-1)?.total ?? 0)}</CardContent></Card>
-            <Card><CardHeader className="pb-1 text-sm text-muted-foreground">Retiro final</CardHeader><CardContent className="text-lg font-semibold font-mono">{formatCentsUSD(rows.at(-1)?.retiroFinal ?? 0)}</CardContent></Card>
+            <Card><CardHeader className="pb-1 text-sm text-muted-foreground">Capital final</CardHeader><CardContent className="text-lg font-semibold font-mono">{formatMoneyARS(rows.at(-1)?.total ?? 0)}</CardContent></Card>
+            <Card><CardHeader className="pb-1 text-sm text-muted-foreground">Retiro final</CardHeader><CardContent className="text-lg font-semibold font-mono">{formatMoneyARS(rows.at(-1)?.retiroFinal ?? 0)}</CardContent></Card>
             <Card><CardHeader className="pb-1 text-sm text-muted-foreground">Recortes GK</CardHeader><CardContent className="text-lg font-semibold font-mono">{rows.filter((r: any) => r.gkAccion === "Recorte").length}</CardContent></Card>
             <Card><CardHeader className="pb-1 text-sm text-muted-foreground">Aumentos GK</CardHeader><CardContent className="text-lg font-semibold font-mono">{rows.filter((r: any) => r.gkAccion === "Aumento").length}</CardContent></Card>
           </div>

@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { formatCentsUSD } from "@/lib/format";
+import { formatMoneyARS } from "@/lib/format";
 
 export function SimulationTable({ rows }: { rows: any[] }) {
   return (
@@ -16,13 +16,13 @@ export function SimulationTable({ rows }: { rows: any[] }) {
             {rows.map((r) => (
               <tr key={r.anio} className="border-b border-border/60">
                 <td className="py-1.5 pr-2 font-mono">{r.anio}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatCentsUSD(r.retiroFinal)}</td>
+                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.retiroFinal)}</td>
                 <td className="py-1.5 pr-2 font-mono">{(r.tasaRetiro * 100).toFixed(2)}%</td>
                 <td className="py-1.5 pr-2">{r.gkAccion}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatCentsUSD(r.b1)}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatCentsUSD(r.b2)}</td>
-                <td className="py-1.5 pr-2 font-mono">{formatCentsUSD(r.b3)}</td>
-                <td className="py-1.5 font-mono">{formatCentsUSD(r.total)}</td>
+                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.b1)}</td>
+                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.b2)}</td>
+                <td className="py-1.5 pr-2 font-mono">{formatMoneyARS(r.b3)}</td>
+                <td className="py-1.5 font-mono">{formatMoneyARS(r.total)}</td>
               </tr>
             ))}
           </tbody>

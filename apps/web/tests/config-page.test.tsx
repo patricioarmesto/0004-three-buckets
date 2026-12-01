@@ -36,8 +36,11 @@ describe("ConfigPage", () => {
     expect(screen.getByLabelText(/GK recorte \(%\)/i)).toBeInTheDocument();
     expect(screen.getByText(/cobertura SPY: 2000–2026/i)).toBeInTheDocument();
     expect(screen.getByText(/2026 es YTD/i)).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText(/capital inicial/i), { target: { value: "1200000" } });
-    expect(screen.getByTestId("capital").textContent).not.toBe("100000000");
+    const capitalInput = screen.getByLabelText(/capital inicial/i) as HTMLInputElement;
+    expect(capitalInput.value.replace(/\u00a0/g, " ")).toContain("1.000.000");
+    fireEvent.change(capitalInput, { target: { value: "1200000" } });
+    fireEvent.blur(capitalInput);
+    expect(screen.getByTestId("capital").textContent).toBe("120000000");
   });
 
   it("validates, applies, and exports custom market series", () => {

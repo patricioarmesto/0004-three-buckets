@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatCentsUSD } from "../src/lib/format";
+import { formatMoneyARS } from "../src/lib/format";
 
 describe("format", () => {
-  it("formats integer cents as USD", () => {
-    expect(formatCentsUSD(100000000)).toBe("$1,000,000.00");
+  it("formats integer cents as ARS", () => {
+    const formatted = formatMoneyARS(100000000).replace(/\u00a0/g, " ");
+    expect(formatted).toContain("$");
+    expect(formatted).toContain("1.000.000");
+    expect(formatted).toMatch(/,00$/);
   });
 });

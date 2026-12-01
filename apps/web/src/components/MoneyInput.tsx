@@ -1,5 +1,5 @@
-import { useId } from "react";
-import { centsToDollarString, dollarInputToCents } from "@three-buckets/shared";
+import { useEffect, useId, useState } from "react";
+import { formatMoneyAR, parseMoneyAR } from "@three-buckets/shared";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -13,17 +13,29 @@ export function MoneyInput({
   onChange: (cents: number) => void;
 }) {
   const id = useId();
+  const [value, setValue] = useState(() => formatMoneyAR(cents));
+
+  useEffect(() => {
+    setValue(formatMoneyAR(cents));
+  }, [cents]);
+
   return (
     <div className="grid gap-1 mb-2">
       <Label htmlFor={id}>{label}</Label>
       <Input
         id={id}
-        defaultValue={centsToDollarString(cents)}
-        onBlur={(e) => {
+        type="text"
+        inputMode="decimal"
+        value={value}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={() => {
           try {
-            onChange(dollarInputToCents(e.target.value));
+            const next = parseMoneyAR(value);
+            onChange(next);
+            setValue(formatMoneyAR(next));
           } catch {
-            // leave as-is; form validation handles errors on submit
+            setValue(formatMoneyAR(cents));
           }
         }}
       />

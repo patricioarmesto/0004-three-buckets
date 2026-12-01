@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import type { Config } from "@three-buckets/engine";
+import { formatMoneyAR, parseMoneyAR } from "@three-buckets/shared";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -30,18 +32,66 @@ export const CONFIG_FIELDS: FieldSpec[] = [
   { key: "retornoB1Pct", label: "Retorno B1 (%)", kind: "percent", step: "0.01" }
 ];
 
-function toInputValue(kind: FieldKind, value: number): number {
-  if (kind === "money") return Math.round(value / 100);
-  if (kind === "percent") return Number((value * 100).toFixed(4));
-  return value;
+function toInputValue(kind: FieldKind, value: number): string {
+  if (kind === "money") return formatMoneyAR(value);
+  if (kind === "percent") return String(Number((value * 100).toFixed(4)));
+  return String(value);
 }
 
 function fromInputValue(kind: FieldKind, raw: string): number | null {
+  if (kind === "money") {
+    try {
+      return parseMoneyAR(raw);
+    } catch {
+      return null;
+    }
+  }
   const n = raw.trim() === "" ? 0 : Number(raw);
   if (!Number.isFinite(n)) return null;
-  if (kind === "money") return Math.round(n * 100);
   if (kind === "percent") return n / 100;
   return n;
+}
+
+function MoneyConfigInput({
+  id,
+  value,
+  onChange
+}: {
+  id: string;
+  value: number;
+  onChange: (next: number) => void;
+}) {
+  const [text, setText] = useState(() => formatMoneyAR(value));
+  useEffect(() => {
+    setText(formatMoneyAR(value));
+  }, [value]);
+
+  return (
+    <Input
+      id={id}
+      type="text"
+      inputMode="decimal"
+      value={text}
+      onFocus={(e) => e.currentTarget.select()}
+      onChange={(e) => {
+        setText(e.target.value);
+        try {
+          onChange(parseMoneyAR(e.target.value));
+        } catch {
+          // wait for blur/valid input
+        }
+      }}
+      onBlur={() => {
+        try {
+          const next = parseMoneyAR(text);
+          onChange(next);
+          setText(formatMoneyAR(next));
+        } catch {
+          setText(formatMoneyAR(value));
+        }
+      }}
+    />
+  );
 }
 
 export function ConfigFields({
@@ -66,16 +116,25 @@ export function ConfigFields({
               {field.label}
               {modified ? <span className="ml-2 text-xs font-normal">Modificado</span> : null}
             </Label>
-            <Input
-              id={id}
-              type="number"
-              step={field.step ?? (field.kind === "number" ? "1" : undefined)}
-              value={toInputValue(field.kind, values[field.key])}
-              onChange={(e) => {
-                const next = fromInputValue(field.kind, e.target.value);
-                if (next !== null) onChange({ [field.key]: next } as Partial<Config>);
-              }}
-            />
+            {field.kind === "money" ? (
+              <MoneyConfigInput
+                id={id}
+                value={values[field.key]}
+                onChange={(next) => onChange({ [field.key]: next } as Partial<Config>)}
+              />
+            ) : (
+              <Input
+                id={id}
+                type="number"
+                inputMode={field.kind === "percent" ? "decimal" : "numeric"}
+                step={field.step ?? (field.kind === "number" ? "1" : undefined)}
+                value={toInputValue(field.kind, values[field.key])}
+                onChange={(e) => {
+                  const next = fromInputValue(field.kind, e.target.value);
+                  if (next !== null) onChange({ [field.key]: next } as Partial<Config>);
+                }}
+              />
+            )}
             {field.hint ? <p className="text-xs text-muted-foreground">{field.hint}</p> : null}
           </div>
         );

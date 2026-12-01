@@ -1,20 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { formatMoneyAR, parseMoneyAR } from "@three-buckets/shared";
 import { usePlanNextYear } from "@/api/hooks";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatCentsUSD } from "@/lib/format";
+import { formatMoneyARS } from "@/lib/format";
 
-const FIELDS: Array<{ key: keyof typeof DEFAULT_FORM; label: string }> = [
-  { key: "b1", label: "B1 (centavos)" },
-  { key: "b2", label: "B2 (centavos)" },
-  { key: "b3", label: "B3 (centavos)" },
-  { key: "retiroMensual", label: "Retiro mensual (centavos)" },
-  { key: "gastosEsenciales", label: "Gastos esenciales (centavos)" },
-  { key: "aniosRestantes", label: "Años restantes" },
-  { key: "prevRetRv", label: "Retorno RV previo (%)" }
+const MONEY_FIELDS = ["b1", "b2", "b3", "retiroMensual", "gastosEsenciales"] as const;
+type MoneyField = (typeof MONEY_FIELDS)[number];
+
+const FIELDS: Array<{ key: keyof typeof DEFAULT_FORM; label: string; kind: "money" | "number" | "percent" }> = [
+  { key: "b1", label: "B1", kind: "money" },
+  { key: "b2", label: "B2", kind: "money" },
+  { key: "b3", label: "B3", kind: "money" },
+  { key: "retiroMensual", label: "Retiro mensual", kind: "money" },
+  { key: "gastosEsenciales", label: "Gastos esenciales", kind: "money" },
+  { key: "aniosRestantes", label: "Años restantes", kind: "number" },
+  { key: "prevRetRv", label: "Retorno RV previo (%)", kind: "percent" }
 ];
 
 const DEFAULT_FORM = {
@@ -26,6 +30,53 @@ const DEFAULT_FORM = {
   aniosRestantes: 30,
   prevRetRv: -15
 };
+
+function MoneyFieldInput({
+  id,
+  label,
+  cents,
+  onChange
+}: {
+  id: string;
+  label: string;
+  cents: number;
+  onChange: (next: number) => void;
+}) {
+  const [text, setText] = useState(() => formatMoneyAR(cents));
+  useEffect(() => {
+    setText(formatMoneyAR(cents));
+  }, [cents]);
+
+  return (
+    <div className="grid gap-1">
+      <Label htmlFor={id}>{label}</Label>
+      <Input
+        id={id}
+        type="text"
+        inputMode="decimal"
+        value={text}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => {
+          setText(e.target.value);
+          try {
+            onChange(parseMoneyAR(e.target.value));
+          } catch {
+            // wait for blur/valid input
+          }
+        }}
+        onBlur={() => {
+          try {
+            const next = parseMoneyAR(text);
+            onChange(next);
+            setText(formatMoneyAR(next));
+          } catch {
+            setText(formatMoneyAR(cents));
+          }
+        }}
+      />
+    </div>
+  );
+}
 
 export function PlanNextYearPage() {
   const plan = usePlanNextYear();
@@ -52,18 +103,28 @@ export function PlanNextYearPage() {
             }}
             className="grid gap-3 max-w-xl sm:grid-cols-2"
           >
-            {FIELDS.map(({ key, label }) => (
-              <div key={key} className="grid gap-1">
-                <Label htmlFor={key}>{label}</Label>
-                <Input
+            {FIELDS.map(({ key, label, kind }) =>
+              kind === "money" ? (
+                <MoneyFieldInput
+                  key={key}
                   id={key}
-                  aria-label={key}
-                  type="number"
-                  value={form[key]}
-                  onChange={(e) => setForm({ ...form, [key]: Number(e.target.value) })}
+                  label={label}
+                  cents={form[key as MoneyField]}
+                  onChange={(next) => setForm({ ...form, [key]: next })}
                 />
-              </div>
-            ))}
+              ) : (
+                <div key={key} className="grid gap-1">
+                  <Label htmlFor={key}>{label}</Label>
+                  <Input
+                    id={key}
+                    type="number"
+                    inputMode={kind === "percent" ? "decimal" : "numeric"}
+                    value={form[key]}
+                    onChange={(e) => setForm({ ...form, [key]: Number(e.target.value) })}
+                  />
+                </div>
+              )
+            )}
             <div className="sm:col-span-2">
               <Button type="submit">Calcular plan</Button>
             </div>
@@ -78,9 +139,9 @@ export function PlanNextYearPage() {
             <h3 className="font-medium">Guyton-Klinger: {result.resultado.gkAccion}</h3>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
-            <p>Retiro: <span className="font-mono">{formatCentsUSD(result.resultado.retiroFinal)}</span> | Tasa: <span className="font-mono">{(result.resultado.tasaRetiro * 100).toFixed(2)}%</span></p>
+            <p>Retiro: <span className="font-mono">{formatMoneyARS(result.resultado.retiroFinal)}</span> | Tasa: <span className="font-mono">{(result.resultado.tasaRetiro * 100).toFixed(2)}%</span></p>
             <ul className="list-disc pl-5">{result.resultado.acciones.map((a: string) => <li key={a}>{a}</li>)}</ul>
-            <p>Total: <span className="font-mono">{formatCentsUSD(result.resultado.total)}</span></p>
+            <p>Total: <span className="font-mono">{formatMoneyARS(result.resultado.total)}</span></p>
           </CardContent>
         </Card>
       ) : null}
