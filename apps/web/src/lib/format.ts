@@ -3,3 +3,11 @@ export function formatMoneyUSD(cents: number): string {
 }
 
 export const formatMoneyARS = formatMoneyUSD;
+
+export function formatAction(action: string): string {
+  return action.replace(/(\d[\d,]*)(?!.*\d)/, (match) => {
+    const cents = Number(match.replace(/,/g, ""));
+    if (!Number.isFinite(cents)) return match;
+    return formatMoneyUSD(cents);
+  });
+}

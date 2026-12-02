@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { formatMoneyARS } from "@/lib/format";
+import { formatAction, formatMoneyARS } from "@/lib/format";
 
 export function SimulationTable({ rows }: { rows: any[] }) {
   return (
@@ -35,7 +35,7 @@ export function SimulationTable({ rows }: { rows: any[] }) {
                   {r.acciones?.length ? (
                     <ul className="list-disc pl-4 space-y-0.5 text-xs leading-5 text-foreground/90">
                       {r.acciones.map((a: string, i: number) => (
-                        <li key={`${r.anio}-${i}-${a}`}>{a}</li>
+                        <li key={`${r.anio}-${i}-${a}`}>{formatAction(a)}</li>
                       ))}
                     </ul>
                   ) : (
