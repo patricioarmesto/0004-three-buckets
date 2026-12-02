@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatMoneyARS } from "@/lib/format";
+import { formatAction, formatMoneyARS } from "@/lib/format";
 
 const MONEY_FIELDS = ["b1", "b2", "b3", "retiroMensual", "gastosEsenciales"] as const;
 type MoneyField = (typeof MONEY_FIELDS)[number];
@@ -96,7 +96,7 @@ export function PlanNextYearPage() {
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
             <p>Retiro: <span className="font-mono">{formatMoneyARS(result.resultado.retiroFinal)}</span> | Tasa: <span className="font-mono">{(result.resultado.tasaRetiro * 100).toFixed(2)}%</span></p>
-            <ul className="list-disc pl-5">{result.resultado.acciones.map((a: string) => <li key={a}>{a}</li>)}</ul>
+            <ul className="list-disc pl-5">{result.resultado.acciones.map((a: string) => <li key={a}>{formatAction(a)}</li>)}</ul>
             <p>Total: <span className="font-mono">{formatMoneyARS(result.resultado.total)}</span></p>
           </CardContent>
         </Card>
